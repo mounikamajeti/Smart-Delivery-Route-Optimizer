@@ -1,0 +1,50 @@
+.app-layout {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.app-main {
+  display: grid;
+  grid-template-columns: 420px 1fr;
+  flex: 1;
+  gap: 0;
+  height: calc(100vh - 64px);
+  /* Do NOT use overflow:hidden here — it swallows Leaflet mouse drag events */
+  overflow: visible;
+}
+
+.app-sidebar {
+  overflow-y: auto;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  border-right: 1px solid var(--border);
+  background: var(--surface);
+}
+
+.app-content {
+  /* overflow-y scroll only on non-map children; map itself handles its own events */
+  overflow-y: auto;
+  overflow-x: hidden;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  background: var(--bg);
+  /* Prevent this container from capturing pointer events the map needs */
+  height: calc(100vh - 64px);
+}
+
+@media (max-width: 900px) {
+  .app-main {
+    grid-template-columns: 1fr;
+    height: auto;
+    overflow: visible;
+  }
+  .app-sidebar {
+    border-right: none;
+    border-bottom: 1px solid var(--border);
+  }
+}
